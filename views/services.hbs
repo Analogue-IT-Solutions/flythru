@@ -1,0 +1,99 @@
+{{>superAdminHeader}}
+<link rel="stylesheet" href="/admin/css/summernote-bs4.min.css">
+<title>SERVICES</title>
+<section class="content">
+    <div class="container-fluid">
+        <div class="row pb-2 pr-2 pl-2">
+            <div class="col-md-12">
+                <div class="card card-primary card-outline mt-3" style="border-left: 2px solid black;">
+                    <div class="card-header">
+                        <h4><b>SERVICES</b></h4>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-body">
+                        <form class="form-horizontal pb-4 pr-4 pl-4 pt-1"
+                            action="/superAdmin/updateServices/{{allServices._id}}" method="POST"
+                            enctype="multipart/form-data">
+                            <div class="form-group row">
+                                <label for="inputPassword3" for="title" class="col-form-label">
+                                    <h5><b>Check In Title</b></h5>
+                                </label>
+                                <div>
+                                </div>
+                                <div class="col-md-12">
+                                    <input type="text" class="form-control" id="inputPassword3" name="title"
+                                        value="{{allServices.title}}" placeholder="Title" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="summernote1" class="col-form-label">
+                                    <h5><b>Check In Description</b></h5>
+                                </label>
+                                <textarea name="description" id="summernote1" rows="2"
+                                    class="form-control">{{allServices.description}}</textarea>
+                            </div>
+                            <div class="form-group row">
+                                <label for="inputPassword3" for="dropoffTitle" class="col-form-label">
+                                    <h5><b>Baggage Drop Off Title</b></h5>
+                                </label>
+                                <div>
+                                </div>
+                                <div class="col-md-12">
+                                    <input type="text" class="form-control" id="inputPassword3" name="dropoffTitle"
+                                        value="{{allServices.dropoffTitle}}" placeholder="Title" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="summernote2" class="col-form-label">
+                                    <h5><b>Baggage Drop Off Description</b></h5>
+                                </label>
+                                <textarea name="dropoffDescription" id="summernote2" rows="2"
+                                    class="form-control">{{allServices.dropoffDescription}}</textarea>
+                            </div>
+                            <div class="form-group row">
+                                <div class="card-footer col-md-4 offset-md-4 d-flex justify-content-center">
+                                    <button type="submit" style="background-color: #164F90; color: white"
+                                        class="btn btn-default btn-block">Upload
+                                        Here</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{{>superAdminFooter}}
+
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+    integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+    crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"
+    integrity="sha384-BBtl+eGJRgqQAUMxJ7pMwbEyER4l1g+O15P+16Ep7Q9Q+zqX6gSbd85u4mG4QzX+"
+    crossorigin="anonymous"></script>
+<script src="/admin/js/summernote-bs4.min.js"></script>
+
+<script>
+    $(function () {
+        $('#summernote1').summernote({
+            height: 100
+        });
+    });
+</script>
+<script>
+    $(function () {
+        $('#summernote2').summernote({
+            height: 100
+        });
+    });
+</script>
+
+</body>
+
+</html>

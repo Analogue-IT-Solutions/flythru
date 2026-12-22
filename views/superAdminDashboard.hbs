@@ -1,0 +1,223 @@
+{{>superAdminHeader}}
+<title>Dashboard</title>
+<div class="row p-3" style="margin: 0px !important;">
+    {{!-- {{#if success}}
+    <div class="alert alert-success">{{success}}</div>
+    {{/if}}
+    {{#if error}}
+    <div class="alert alert-danger">{{error}}</div>
+    {{/if}} --}}
+    <div class="col-sm-3 col-6">
+        <div class="small-box">
+            <div class="inner">
+                <h3 class="headers">{{allUsers}}</h3>
+                <h2 class="headers">All Users</h2>
+            </div>
+            <div class="icon">
+                <i class="ion ion-stats-bars"></i>
+            </div>
+            <a href="/superadmin/allusers" class="small-box-footer">More info <i
+                    class="fas fa-arrow-circle-right"></i></a>
+        </div>
+    </div>
+    <div class="col-sm-3 col-6">
+        <div class="small-box">
+            <div class="inner">
+                <h3 class="headers">{{allBookings}}</h3>
+                <h2 class="headers">Bookings</h2>
+            </div>
+            <div class="icon">
+                <i class="ion ion-stats-bars"></i>
+            </div>
+            <a href="/superadmin/allBookings" class="small-box-footer">More info <i
+                    class="fas fa-arrow-circle-right"></i></a>
+        </div>
+    </div>
+    <div class="col-sm-3 col-6">
+        <div class="small-box">
+            <div class="inner">
+                <h3 class="headers">{{allFlights}}</h3>
+                <h2 class="headers">Flights</h2>
+            </div>
+            <div class="icon">
+                <i class="ion ion-stats-bars"></i>
+            </div>
+            <a href="/superadmin/allflights" class="small-box-footer">More info <i
+                    class="fas fa-arrow-circle-right"></i></a>
+        </div>
+    </div>
+    <div class="col-sm-3 col-6">
+        <div class="small-box">
+            <div class="inner">
+                <h3 class="headers">{{allBanners}}</h3>
+                <h2 class="headers">Banners</h2>
+            </div>
+            <div class="icon">
+                <i class="ion ion-stats-bars"></i>
+            </div>
+            <a href="/superadmin/allbanners" class="small-box-footer">More info <i
+                    class="fas fa-arrow-circle-right"></i></a>
+        </div>
+    </div>
+    <div class="col-sm-3 col-6">
+        <div class="small-box">
+            <div class="inner">
+                <h3 class="headers">{{allDrivers}}</h3>
+                <h2 class="headers">Drivers</h2>
+            </div>
+            <div class="icon">
+                <i class="ion ion-stats-bars"></i>
+            </div>
+            <a href="/superadmin/alldrivers" class="small-box-footer">More info <i
+                    class="fas fa-arrow-circle-right"></i></a>
+        </div>
+    </div>
+    <div class="col-sm-3 col-6">
+        <div class="small-box">
+            <div class="inner">
+                <h3 class="headers">{{allNotifications}}</h3>
+                <h2 class="headers">Driver Settings</h2>
+            </div>
+            <div class="icon">
+                <i class="ion ion-stats-bars"></i>
+            </div>
+            <a href="/superadmin/notifications" class="small-box-footer">More info <i
+                    class="fas fa-arrow-circle-right"></i></a>
+        </div>
+    </div>
+    <div class="col-sm-3 col-6">
+        <div class="small-box">
+            <div class="inner">
+                <h3 class="headers">{{allTimeSlots}}</h3>
+                <h2 class="headers">Time Slots</h2>
+            </div>
+            <div class="icon">
+                <i class="ion ion-stats-bars"></i>
+            </div>
+            <a href="/superadmin/alltimeslots" class="small-box-footer">More info <i
+                    class="fas fa-arrow-circle-right"></i></a>
+        </div>
+    </div>
+    <div class="col-sm-3 col-6">
+        <div class="small-box">
+            <div class="inner">
+                <h3 class="headers">{{allservices}}</h3>
+                <h2 class="headers">Services</h2>
+            </div>
+            <div class="icon">
+                <i class="ion ion-stats-bars"></i>
+            </div>
+            <a href="/superadmin/singleService" class="small-box-footer">More info <i
+                    class="fas fa-arrow-circle-right"></i></a>
+        </div>
+    </div>
+    <div class="col-sm-3 col-6">
+        <div class="small-box">
+            <div class="inner">
+                <h3 class="headers">{{allFaqs}}</h3>
+                <h2 class="headers">FAQ's</h2>
+            </div>
+            <div class="icon">
+                <i class="ion ion-stats-bars"></i>
+            </div>
+            <a href="/superadmin/allfaqs" class="small-box-footer">More info <i
+                    class="fas fa-arrow-circle-right"></i></a>
+        </div>
+    </div>
+    <div class="col-sm-3 col-6">
+        <div class="small-box">
+            <div class="inner">
+                <h3 class="headers">{{allSettings}}</h3>
+                <h2 class="headers">Settings</h2>
+            </div>
+            <div class="icon">
+                <i class="ion ion-stats-bars"></i>
+            </div>
+            <a href="/superadmin/settings" class="small-box-footer">More info <i
+                    class="fas fa-arrow-circle-right"></i></a>
+        </div>
+    </div>
+    <div class="col-sm-3 col-6">
+        <div class="small-box">
+            <div class="inner">
+                <h3 class="headers">{{allContactUs}}</h3>
+                <h2 class="headers">Contact Us</h2>
+            </div>
+            <div class="icon">
+                <i class="ion ion-stats-bars"></i>
+            </div>
+            <a href="/superadmin/contactus" class="small-box-footer">More info <i
+                    class="fas fa-arrow-circle-right"></i></a>
+        </div>
+    </div>
+    <div class="col-sm-3 col-6">
+        <div class="small-box">
+            <div class="inner">
+                <h3 class="headers">{{allFeedBacks}}</h3>
+                <h2 class="headers">Feedbacks</h2>
+            </div>
+            <div class="icon">
+                <i class="ion ion-stats-bars"></i>
+            </div>
+            <a href="/superadmin/allFeedBacks" class="small-box-footer">More info <i
+                    class="fas fa-arrow-circle-right"></i></a>
+        </div>
+    </div>
+    {{!-- <div class="col-sm-3 col-6">
+        <div class="small-box">
+            <div class="inner">
+                <h3 class="headers">{{newsletter}}</h3>
+                <h2 class="headers">Newsletter Mails</h2>
+            </div>
+            <div class="icon">
+                <i class="ion ion-stats-bars"></i>
+            </div>
+            <a href="/superadmin/newsletter" class="small-box-footer">More info <i
+                    class="fas fa-arrow-circle-right"></i></a>
+        </div>
+    </div> --}}
+    {{!-- <div class="col-sm-3 col-6">
+        <div class="small-box">
+            <div class="inner">
+                <h3 class="headers">{{allInstitutes}}</h3>
+                <h2 class="headers">Institutes</h2>
+            </div>
+            <div class="icon">
+                <i class="ion ion-stats-bars"></i>
+            </div>
+            <a href="/superadmin/allinstitutes" class="small-box-footer">More info <i
+                    class="fas fa-arrow-circle-right"></i></a>
+        </div>
+    </div> --}}
+    {{!-- <div class="col-sm-3 col-6">
+        <div class="small-box">
+            <div class="inner">
+                <h3 class="headers">{{allcampuses}}</h3>
+                <h2 class="headers">Campus</h2>
+            </div>
+            <div class="icon">
+                <i class="ion ion-stats-bars"></i>
+            </div>
+            <a href="/superadmin/allcampuses" class="small-box-footer">More info <i
+                    class="fas fa-arrow-circle-right"></i></a>
+        </div>
+    </div> --}}
+    {{!-- <div class="col-sm-3 col-6">
+        <div class="small-box">
+            <div class="inner">
+                <h3 class="headers">{{allStudentForms}}</h3>
+                <h2 class="headers">All Contact Forms</h2>
+            </div>
+            <div class="icon">
+                <i class="ion ion-stats-bars"></i>
+            </div>
+            <a href="/superadmin/allforms" class="small-box-footer">More info <i
+                    class="fas fa-arrow-circle-right"></i></a>
+        </div>
+    </div> --}}
+</div>
+
+{{>superAdminFooter}}
+</body>
+
+</html>

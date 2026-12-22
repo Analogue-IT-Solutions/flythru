@@ -1,0 +1,248 @@
+{{>superAdminHeader}}
+<style>
+    input[type="number"] {
+        -moz-appearance: textfield;
+    }
+
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+</style>
+<title>User Profile</title>
+
+<section class="content">
+    <div class="container-fluid">
+
+        <div class="row pb-2 pr-2 pl-2">
+            <!-- Rest of your content -->
+        </div>
+    </div>
+</section>
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="row pb-2 pr-2 pl-2">
+            <div class="col-md-12">
+                <div class="card card-primary card-outline mt-3">
+                    <div class="card-header">
+                        <h4><b>USER PROFILE</b></h4>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card card-primary card-outline">
+                    <div class="card-body box-profile">
+                        {{!-- <div class="text-center">
+                            <img class="img-fluid" src="{{profilePicture}}" alt="dummy profile picture"
+                                onerror="this.onerror=null;this.src='/admin/images/dummy.png'">
+                        </div><br> --}}
+                        <ul class="list-group list-group-unbordered mb-3">
+                            <li class="list-group-item">
+                                <b style="color: black;font-size: 18px;font-weight: 550;">Email &nbsp;</b>
+                                <b style="color: black;font-size: 18px;font-weight: 550; margin-left: 50px">
+                                    {{user.email}}
+                                </b>
+                            </li>
+                            <li class="list-group-item" style="display:flex; justify-content: space-between;">
+                                <b style="color: black;font-size: 18px;font-weight: 550;">Mobile</b>
+                                <b
+                                    style="color: black;font-size: 18px;font-weight: 550;margin-left: 50px">{{user.phoneNumber}}</b>
+                            </li>
+                            <li class="list-group-item" style="display:flex; justify-content: space-between;">
+                                <b style="color: black;font-size: 18px;font-weight: 550;">Role</b>
+                                <b
+                                    style="color: black;font-size: 18px;font-weight: 550;margin-left: 50px">{{user.role}}</b>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header p-2">
+                        <ul class="nav nav-pills">
+                            <li class="nav-item"><a class="nav-link active" href="#details" data-toggle="tab">User
+                                    Details</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#subscriptionDetails" data-toggle="tab">User
+                                    Address</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="card-body">
+                        <div class="tab-content">
+                            <div class="tab-pane active" id="details">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <form action="/superadmin/updateuser/{{user._id}}" method="post">
+                                            <div class="form-group">
+                                                <div class="row">
+                                                    <div class="col-md-12">
+                                                        <label>Email</label>
+                                                        <input type="text" class="form-control" name="email" disabled
+                                                            value="{{user.email}}"
+                                                            oninput="this.value = this.value.toLowerCase()">
+                                                    </div>
+                                                    <div class="col-md-12">
+                                                        <label>Mobile</label>
+                                                        <input type="text" class="form-control" name="phone_number"
+                                                            disabled value="{{user.phoneNumber}}">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <label>Role</label>
+                                                <select name="role" class="form-group ml-3 p-2">
+                                                    <option value="User" {{#eq user.role 'User' }} selected {{/eq}}>User
+                                                    </option>
+                                                    <option value="admin" {{#eq user.role 'admin' }} selected {{/eq}}>
+                                                        Admin</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group">
+                                                <button type="submit" id="model"
+                                                    class="saveButton btn btn-info col-md-4 offset-md-4 btn-block d-flex justify-content-center">Update</button>
+                                            </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tab-pane" id="subscriptionDetails">
+                                <div class="card-body p-2">
+                                    <div id="example1_wrapper">
+                                        <div class="row">
+                                            <div class="col-sm-12 table-responsive">
+                                                <table id="example2" class="table table-striped table-bordered"
+                                                    aria-describedby="example1_info">
+                                                    <thead>
+                                                        <tr>
+                                                            <th class="sorting" tabindex="0" aria-controls="example1">
+                                                                S.No</th>
+                                                            <th class="sorting" tabindex="0" aria-controls="example1">
+                                                                Adress Data
+                                                            </th>
+                                                            <th class="sorting" tabindex="0" aria-controls="example1">
+                                                                City
+                                                            </th>
+                                                            <th class="sorting" tabindex="0" aria-controls="example1">
+                                                                State
+                                                            </th>
+                                                            <th class="sorting" tabindex="0" aria-controls="example1">
+                                                                Postal Code
+                                                            </th>
+                                                              <th class="sorting" tabindex="0" aria-controls="example1">
+                                                                Location Name
+                                                            </th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        {{#each addressData}}
+                                                        <tr>
+                                                            <td>{{inc @index}}</td>
+                                                            <td>{{this.addressData}}</td>
+                                                            <td>{{this.city}}</td>
+                                                            <td>{{this.state}}</td>
+                                                            <td>{{this.postalCode}}</td>
+                                                            <td>{{this.locationName}}</td>
+                                                        </tr>
+                                                        {{/each}}
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<div class="modal fade" id="deleteModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+    aria-labelledby="deleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-body">
+                <h5 style="color: black; font-weight: 500;">Are you sure you want to delete this user?</h5>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">No</button>
+                <a href="/superadmin/deleteuser/{{user._id}}" type="button" class="btn btn-danger"> yes </a>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+    integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+    crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"
+    integrity="sha384-BBtl+eGJRgqQAUMxJ7pMwbEyER4l1g+O15P+16Ep7Q9Q+zqX6gSbd85u4mG4QzX+"
+    crossorigin="anonymous"></script>
+<script>
+    $(document).ready(function () {
+        $("input[data-bootstrap-switch]").each(function () {
+            $(this).bootstrapSwitch('state', $(this).prop('checked'));
+        });
+        $('.status').bootstrapSwitch('state');
+    });
+</script>
+
+<script>
+    setTimeout(function () {
+        // Select all success and error messages
+        var messages = document.querySelectorAll('.alert-success, .alert-danger');
+
+        // Loop through each message and hide it after 3 seconds
+        messages.forEach(function (message) {
+            message.style.display = 'none';
+        });
+    }, 3000);
+</script>
+
+
+<script>
+    function showToast(type, message) {
+        const toast = document.querySelector(`.toast.${type}`);
+        const toastMessage = toast.querySelector('.toast-message');
+        toastMessage.textContent = message;  // Set dynamic message
+        toast.style.display = 'flex';
+        toast.style.opacity = '1';
+        setTimeout(() => {
+            toast.style.opacity = '0';
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 300); // Match the time with fadeOut animation duration
+        }, 3000); // Display duration of the toast
+    }
+
+    function closeToast(element) {
+        const toast = element.parentElement;
+        toast.style.opacity = "0";
+        setTimeout(() => {
+            toast.style.display = "none";
+        }, 300);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        // Check if there is a success message
+        const successMessage = '{{success}}';
+        if (successMessage) {
+            showToast('success', successMessage); // Show success toast with dynamic message
+        }
+
+        // Check if there is an error message
+        const errorMessage = '{{error}}';
+        if (errorMessage) {
+            showToast('error', errorMessage); // Show error toast with dynamic message
+        }
+    });
+</script>
+
+</body>
+
+</html>
+{{>superAdminFooter}}

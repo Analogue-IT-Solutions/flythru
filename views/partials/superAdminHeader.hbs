@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/superAdmin/images/fly.png" type="image/x-icon">
+  <!-- Google Font: Source Sans Pro -->
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+  <!-- DataTables -->
+  <link rel="stylesheet" href="/superAdmin/css/dataTables.bootstrap4.min.css">
+  <link rel="stylesheet" href="/superAdmin/css/responsive.bootstrap4.min.css">
+  <link rel="stylesheet" href="/superAdmin/css/buttons.bootstrap4.min.css">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.0/css/all.css"
+    integrity="sha384-lZN37f5QGtY3VHgisS14W3ExzMWZxybE1SJSEsQp9S+oqd12jhcu+A56Ebc1zFSJ" crossorigin="anonymous">
+  <!-- Select2 -->
+  <!--<link rel="stylesheet" href="/superAdmin/plugins/select2/css/select2.min.css">-->
+  <!--<link rel="stylesheet" href="/superAdmin/plugins/select2-bootstrap4-theme/select2-bootstrap4.min.css">-->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Theme style -->
+  <link rel="stylesheet" href="/superAdmin/css/adminlte.min.css">
+  <link rel="stylesheet" href="/superAdmin/css/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+    integrity="sha384-LC/U0QNwBE2Afb3tQ8E7tZ4DlN9sBEZ2L4a9xv2tHc8egP3Wqas76qQV4DEtvU2n" crossorigin="anonymous">
+
+  <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+    integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+    crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"
+    integrity="sha384-BBtl+eGJRgqQAUMxJ7pMwbEyER4l1g+O15P+16Ep7Q9Q+zqX6gSbd85u4mG4QzX+"
+    crossorigin="anonymous"></script>
+
+  <script>
+    $(document).ready(function () {
+      // Get the current page URL
+      var currentUrl = window.location.pathname;
+
+      // Loop through each navigation link and check if it matches the current URL
+      $('.nav-sidebar a').each(function () {
+        var linkUrl = $(this).attr('href');
+        if (currentUrl === linkUrl) {
+          // Add the 'active' class to the matching link
+          $(this).addClass('active');
+        }
+      });
+    });
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+    tfoot {
+      display: none;
+    }
+
+    .nav-sidebar .nav-item.active .nav-link {
+      background-color: #164F90;
+      /* Change this to your desired active link background color */
+      color: white;
+      /* Change this to your desired active link text color */
+    }
+
+    .btn-primary {
+      background-color: white;
+    }
+
+    .btn-primary:hover {
+      background-color: #164F90;
+      color: white;
+    }
+
+    .page-item.active .page-link {
+      z-index: 3;
+      color: #000000;
+      background-color: rgb(255, 255, 255);
+      border-color: #ffffff;
+    }
+
+    .page-item .page-link {
+      color: black;
+    }
+
+    .active-tab {
+      background-color: rgb(255, 255, 255);
+      color: #000000;
+    }
+
+    .nav-pills .nav-link.active,
+    .nav-pills .show>.nav-link {
+      color: #ffffff;
+      background-color: rgb(0, 0, 0);
+    }
+
+    .nav-pills .nav-link:hover,
+    .nav-pills .show>.nav-link:hover {
+      color: #164F90;
+    }
+
+    .custom-map-control-button {
+      padding: 14px;
+    }
+
+    .right {
+      float: right !important
+    }
+
+    .sidebar-dark-primary {
+      background-color: #ffffff;
+    }
+
+    [class*="sidebar-dark-"] .sidebar a {
+      color: rgb(255, 255, 255);
+    }
+
+    .nav-item a p {
+      color: white;
+    }
+
+    .nav-item:hover {
+      background-color: linear-gradient(to right, #cef79e, #6ea16a, #5f936e, #e85a19);
+      color: #e12525;
+      border-bottom: 2px solid white;
+    }
+
+    .sidebar-dark-primary .nav-sidebar>.nav-item>.nav-link.active,
+    .sidebar-light-primary .nav-sidebar>.nav-item>.nav-link.active {
+      background-color: #c4c4c4;
+      color: white;
+    }
+
+    [class*="sidebar-dark-"] .nav-sidebar>.nav-item.menu-open>.nav-link,
+    [class*="sidebar-dark-"] .nav-sidebar>.nav-item:hover>.nav-link,
+    [class*="sidebar-dark-"] .nav-sidebar>.nav-item>.nav-link:focus {
+      background-color: #386395;
+      color: white;
+    }
+
+    .sidebar {
+      padding-top: 2px;
+      padding-bottom: 30px;
+      background-color: rgb(112, 42, 33);
+
+    }
+
+      {
+        {
+        !-- .card-header {
+          background-color: #ebf6f8;
+        }
+
+        --
+      }
+    }
+
+    .brand-image {
+      border-bottom: 1px solid black;
+    }
+
+    .buttons-html5 {
+      padding: 5px 8px !important;
+    }
+
+    .btn {
+      margin-bottom: 3px;
+    }
+
+    .bg-info {
+      background-color: black !important;
+      color: white !important;
+    }
+
+    .bg-info:hover {
+      background-color: #ffffff;
+      color: #164F90 !important;
+    }
+
+    .btn-success {
+      background-color: #5c1414;
+      color: white;
+    }
+
+    .btn-success:hover {
+      background-color: #ffffff;
+      color: white;
+      border-color: black;
+    }
+
+    .col-sm-6 h1 {
+      color: white !important;
+    }
+
+    .custom-logo-color {
+      color: rgb(255, 255, 255);
+    }
+    
+
+
+
+
+    .toast-container {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 9999;
+      max-width: 300px;
+    }
+
+    .toast {
+      display: flex;
+      align-items: center;
+      background-color: #323232;
+      color: #ffffff;
+      padding: 15px 20px;
+      margin-bottom: 10px;
+      border-radius: 5px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+      animation: fadeIn 0.5s, fadeOut 0.5s 3s;
+      transition: opacity 0.3s ease;
+      opacity: 1;
+    }
+
+    .toast.success {
+      background-color: #4CAF50;
+    }
+
+    .toast.error {
+      background-color: #f44336;
+    }
+
+    .toast.warning {
+      background-color: #ff9800;
+    }
+
+    .toast.info {
+      background-color: #2196F3;
+    }
+
+    .toast .toast-icon {
+      margin-right: 10px;
+      font-size: 1.5em;
+    }
+
+    .toast .toast-message {
+      flex-grow: 1;
+      font-size: 1em;
+    }
+
+    .toast .close-btn {
+      cursor: pointer;
+      font-size: 1.2em;
+      padding: 0 10px;
+    }
+
+    .toast.success {
+      display: none;
+    }
+
+    .toast.error {
+      display: none;
+    }
+
+    .toast.warning {
+      display: none;
+    }
+
+    .toast.info {
+      display: none;
+    }
+
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateX(100%);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes fadeOut {
+      from {
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      to {
+        opacity: 0;
+        transform: translateX(100%);
+      }
+    }
+
+    .toast.success {
+      background-color: #4CAF50;
+      /* Green for success */
+    }
+
+    .toast.error {
+      background-color: #f44336;
+      /* Red for error */
+    }
+
+    .toast.warning {
+      background-color: #ff9800;
+      /* Orange for warning */
+    }
+
+    .toast.info {
+      background-color: #2196F3;
+      /* Blue for info */
+    }
+
+    .toast {
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 5px;
+      display: none;
+      /* Initially hidden */
+      align-items: center;
+      gap: 10px;
+      transition: opacity 0.3s ease;
+    }
+  </style>
+</head>
+
+<body class="hold-transition sidebar-mini layout-fixed">
+
+
+
+
+
+
+  {{!-- toaster --}}
+  <div class="toast-container" id="toast-container">
+    <div class="toast success" style="background-color: #4CAF50;">
+      <div class="toast-icon"><i class="fas fa-check-circle"></i></div>
+      <div class="toast-message">Success! Your action was successful.</div>
+      <div class="close-btn" onclick="closeToast(this)">&times;</div>
+    </div>
+    <div class="toast error" style="background-color: #f44336;">
+      <div class="toast-icon"><i class="fas fa-exclamation-circle"></i></div>
+      <div class="toast-message">Error! Something went wrong.</div>
+      <div class="close-btn" onclick="closeToast(this)">&times;</div>
+    </div>
+    <div class="toast warning">
+      <div class="toast-icon"><i class="fas fa-exclamation-triangle"></i></div>
+      <div class="toast-message">Warning! Please be careful.</div>
+      <div class="close-btn" onclick="closeToast(this)">&times;</div>
+    </div>
+    <div class="toast info">
+      <div class="toast-icon"><i class="fas fa-info-circle"></i></div>
+      <div class="toast-message">Info! Here is some information for you.</div>
+      <div class="close-btn" onclick="closeToast(this)">&times;</div>
+    </div>
+  </div>
+
+
+
+
+
+
+
+
+  <!-- Site wrapper -->
+  <div class="wrapper">
+    <nav class="main-header navbar navbar-expand navbar-light">
+      <!-- Left navbar links -->
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a class="nav-link humburger-menu" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"
+              style="color: #164F90;"></i></a>
+        </li>
+      </ul>
+    </nav>
+
+    {{!-- Main Sidebar Container --}}
+    <aside class="main-sidebar sidebar-dark-primary elevation-4"
+      style="background-color: rgb(221, 221, 221); border-right: 2px solid r0C1836">
+      <div class="d-flex justify-content-center" style="background-color: white;">
+        <a href="/superadmin/superadmindashboard">
+          <img src="/superadmin/images/fly.png" alt="Logo" height="80px" width="100%">
+      </div>
+      </a>
+      <div class="sidebar" style="background-color: #164F90;">
+        <nav class="mt-2">
+          <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
+            <li class="nav-item">
+              <a href="/superadmin/superadmindashboard" class="nav-link">
+                <i style="margin-left: 5px; color: black" ; class="nav-icon fa-solid fa-house"></i>
+                <p style="margin-left: 5px;">Dashboard</p>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/superadmin/allUsers">
+                <i style="margin-left: 5px; color: white" ; class="fa-solid fa-users"></i>
+                <p style="margin-left: 10px; color: white">All Users</p>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/superadmin/allBookings">
+                <i style="margin-left: 5px; color: black" ; class="fa-solid fa-calendar-check"></i>
+                <p style="margin-left: 10px;">Bookings</p>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/superadmin/allflights">
+                <i style="margin-left: 5px; color: black" ; class="fa-solid fa-plane-arrival"></i>
+                <p style="margin-left: 10px;">Flights</p>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/superadmin/allBanners">
+                <i style="margin-left: 5px; color: black" ; class="fas fa-flag"></i>
+                <p style="margin-left: 16px;">Banners</p>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/superadmin/alldrivers">
+                <i style="margin-left: 5px; color: black" ; class="fas fa-car"></i>
+                <p style="margin-left: 16px;">Drivers</p>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/superadmin/notifications">
+                <i style="margin-left: 5px; color: black" ; class="fas fa-bell"></i>
+                <p style="margin-left: 16px;">Driver Notifications</p>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/superadmin/alltimeslots">
+                <i style="margin-left: 5px; color: black" ; class="fas fa-clock"></i>
+                <p style="margin-left: 16px;">Time Slot</p>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/superadmin/singleService">
+                <i style="margin-left: 5px; color: black" ; class="fa-solid fa-tools"></i>
+                <p style="margin-left: 16px;">Services</p>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/superadmin/allfaqs">
+                <i style="margin-left: 5px; color: black" ; class="nav-icon fa-solid fa-comment-dots"></i>
+                <p style="margin-left: 4px;">FAQ's</p>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/superadmin/settings">
+                <i style="margin-left: 5px; color: black" ; class="fa-solid fa-gear"></i>
+                <p style="margin-left: 15px;">Settings</p>
+              </a>
+            </li>
+            {{!-- <li class="nav-item">
+              <a class="nav-link" href="/superadmin/payment">
+                <i style="margin-left: 5px; color: black" ; class="fa-solid fa-dollar"></i>
+                <p style="margin-left: 15px;">Payment</p>
+              </a>
+            </li> --}}
+            <li class="nav-item">
+              <a class="nav-link" href="/superadmin/contactus">
+                <i class="nav-icon fa-solid fa-phone" style="color: black;"></i>
+                <p style="margin-left: 9px;">Contact Us</p>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/superadmin/allFeedBacks">
+                <i class="nav-icon fa-solid fa-comments" style="color: black;"></i>
+                <p style="margin-left: 9px;">Feedbacks</p>
+              </a>
+            </li>
+
+            {{!-- <li class="nav-item">
+              <a class="nav-link" href="/superadmin/newsletter">
+                <i class="fa-solid fa-envelope"></i>&nbsp;&nbsp;&nbsp;
+                <p>Newsletter Mails</p>
+              </a>
+            </li> --}}
+
+            {{!-- <li class="nav-item">
+              <a class="nav-link" href="/superadmin/allinstitutes">
+                <i class="fa-solid fa-university"></i>
+                <p style="margin-left: 10px;">Institutes</p>
+              </a>
+            </li> --}}
+
+            {{!-- <li class="nav-item">
+              <a class="nav-link" href="/superadmin/allcampuses">
+                <i class="fa-solid fa-school"></i>
+                <p style="margin-left: 10px">Campus</p>
+              </a>
+            </li> --}}
+            {{!-- <li class="nav-item">
+              <a class="nav-link" href="/superadmin/allfaculties">
+                <i class="fa-solid fa-chalkboard-teacher"></i>
+                <p style="margin-left: 10px">Faculty</p>
+              </a>
+            </li> --}}
+            {{!-- <li class="nav-item">
+              <a class="nav-link" href="/superadmin/alldesiredroles">
+                <i class="fa-solid fa-hand-point-right"></i>
+                <p>Desired Role</p>
+              </a>
+            </li> --}}
+            {{!-- <li class="nav-item">
+              <a class="nav-link" href="/superadmin/allforms">
+                <i class="fa-solid fa-user-graduate "></i>
+                <p style="margin-left: 10px;">Contact Forms</p>
+              </a>
+            </li> --}}
+
+            <li class="nav-item">
+              <a href="/auth/logout" class="nav-link">
+                <i class="nav-icon fas fa-sign-out-alt" style="color: black;"></i>
+                <p style="margin-left: 9px;">Logout</p>
+              </a>
+            </li>
+          </ul>
+        </nav>
+        <!-- /.sidebar-menu -->
+      </div>
+      <!-- /.sidebar -->
+    </aside>
+
+    <!-- Content Wrapper. Contains page content -->
+    <div class="content-wrapper">

@@ -1,0 +1,158 @@
+{{>superAdminHeader}}
+<title>All BOOKINGS</title>
+<div class="row p-2" style="margin: 0px !important;">
+    <div class="col-md-12">
+        <div class="card mt-2" style="border-left: 2px solid black;">
+            {{!-- <div class="alert-success">{{success}}</div>
+            <div class="alert-danger">{{error}}</div> --}}
+            <div class="card-header">
+                <h4><b>ALL BOOKINGS</b></h4>
+            </div>
+            <div class="card-body p-2">
+                <div id="example1_wrapper">
+                    <div class="row">
+                        <div class="col-sm-12 table-responsive">
+                            <table id="example2" aria-describedby="example1_info">
+                                <thead>
+                                    <tr>
+                                        <th>S.No</th>
+                                        <th>Date</th>
+                                        <th>Id</th>
+                                        <th>Pickup Time</th>
+                                        <th>User Name</th>
+                                        <th>Email</th>
+                                        <th>Phone</th>
+                                        <th>Baggage</th>
+                                        <th>Pickup Location</th>
+                                        <th>Driver Email</th>
+                                        <th>Driver Phone</th>
+                                        <th>Driver Availability</th>
+                                        <th>Booking Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {{#each allBookings}}
+                                    <tr>
+                                        <td>{{sum @index 1}}</td>
+                                        <td>{{DateTime2 this.date}}</td>
+                                        <td>{{this._id}}</td>
+                                        <td>{{this.pickUpTimings}}</td>
+                                        <td>{{this.userId.name}}</td>
+                                        <td>{{this.userId.email}}</td>
+                                        <td>{{this.userId.phoneNumber}}</td>
+                                        <td>{{this.baggageCount}}</td>
+                                        <td>{{this.pickUpLocation}}</td>
+                                        <td>{{this.driverDetails.email}}</td>
+                                        <td>{{this.driverDetails.phoneNumber}}</td>
+                                        <td>{{this.driverDetails.isAvailable}}</td>
+                                        <td>{{this.bookingStatus}}</td>
+                                        <td>
+                                            <button class="btn btn-sm btn-secondary viewBooking" data-id="{{this._id}}">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    {{/each}}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Booking Details Modal -->
+<div class="modal fade" id="bookingDetailsModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header" style="background-color: #164F90;">
+                <h5 class="modal-title" style="color: white;">Booking Details</h5>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <label>User Name</label>
+                <input type="text" class="form-control" id="modalUserName" readonly>
+                <label>Email</label>
+                <input type="text" class="form-control" id="modalEmail" readonly>
+                <label>Phone</label>
+                <input type="text" class="form-control" id="modalPhone" readonly>
+                <label>Assign Driver</label>
+                <select id="driverSelect" class="form-control">
+                    <option value="">Select Driver</option>
+                </select>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" style="background-color: #164F90; color: white;"
+                    id="assignDriverBtn">Assign
+                    Driver</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+    $(document).ready(function () {
+        $('.viewBooking').on('click', function () {
+            let bookingId = $(this).data('id');
+            $('#assignDriverBtn').data('booking-id', bookingId);
+
+            $.ajax({
+                url: `/superadmin/singlebooking/${bookingId}`,
+                type: 'GET',
+                success: function (response) {
+                    $('#modalUserName').val(response.data.userName);
+                    $('#modalEmail').val(response.data.userEmail);
+                    $('#modalPhone').val(response.data.userPhoneNumber);
+                    $('#bookingDetailsModal').modal('show');
+                }
+            });
+
+            $.ajax({
+                url: `/superadmin/available-drivers`,
+                type: 'GET',
+                success: function (response) {
+                    $('#driverSelect').html('<option value="">Select Driver</option>');
+                    response.drivers.forEach(driver => {
+                        $('#driverSelect').append(`<option value="${driver._id}">${driver.email}</option>`);
+                    });
+                }
+            });
+
+        });
+        $('#assignDriverBtn').on('click', function () {
+            let bookingId = $(this).data('booking-id');
+            let driverId = $('#driverSelect').val();
+
+            $.post(`/superadmin/assignDriverToBooking/${bookingId}`, { driverId })
+                .done(function (response) {
+                    alert(response.message);
+                    location.reload();
+                })
+                .fail(function (xhr) {
+                    alert(xhr.responseJSON.message || 'Something went wrong!');
+                });
+        });
+
+    });
+</script>
+
+</body>
+<script>
+    $(document).ready(function () {
+        if (!$.fn.DataTable.isDataTable('#example2')) {
+            $('#example2').addClass('table table-bordered table-striped').DataTable({
+                "paging": true,
+                "dom": 'Bfrtip',
+                "buttons": [
+                    'copy', 'csv', 'excel', 'print', 'colvis'
+                ]
+            });
+        }
+    });
+</script>
+{{>superAdminFooter}}
+
+</html>

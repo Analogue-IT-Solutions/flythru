@@ -1,0 +1,66 @@
+{{>superAdminHeader}}
+<title>All Users</title>
+<div class="row p-2" style="margin: 0px !important;">
+  <div class="col-md-12">
+    <div class="card mt-2" style="border-left: 2px solid black;">
+      {{!-- <div class="alert-success">{{success}}</div>
+      <div class="alert-danger">{{error}}</div> --}}
+      <div class="card-header">
+        <h4><b>ALL USERS</b></h4>
+      </div>
+      <div class="card-body p-2">
+        <div id="example1_wrapper">
+          <div class="row">
+            <div class="col-sm-12 table-responsive">
+              <table id="example2" aria-describedby="example1_info">
+                <thead>
+                  <tr>
+                    <th class="sorting" tabindex="0" aria-controls="example1">S.No</th>
+                    <th class="sorting" tabindex="0" aria-controls="example1">User Id</th>
+                    <th class="sorting" tabindex="0" aria-controls="example1">Email</th>
+                    {{!-- <th class="sorting" tabindex="0" aria-controls="example1">Phone Number</th> --}}
+                    <th class="sorting" tabindex="0" aria-controls="example1">Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {{#each allUsers}}
+                  <tr class="odd">
+                    <td>{{inc @index}}</td>
+                    <td>{{this._id}}</td>
+                    <td>{{this.email}}</td>
+                    {{!-- <td>{{this.phoneNumber}}</td> --}}
+                    <td>
+                      <div class="eye">
+                        <a href="/superadmin/singleuser/{{this._id}}" class="btn btn-sm btn-secondary">
+                          <i class="fas fa-eye"></i>
+                        </a>
+                      </div>
+                    </td>
+                  </tr>
+                  {{/each}}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+<script>
+  $(document).ready(function () {
+    if (!$.fn.DataTable.isDataTable('#example2')) {
+      $('#example2').addClass('table table-bordered table-striped').DataTable({
+        "paging": true,
+        "dom": 'Bfrtip',
+        "buttons": [
+          'copy', 'csv', 'excel', 'print', 'colvis'
+        ]
+      });
+    }
+  });
+</script>
+{{>superAdminFooter}}
+
+</html>

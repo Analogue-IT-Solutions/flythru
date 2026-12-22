@@ -1,0 +1,67 @@
+{{>superAdminHeader}}
+<title>ALL FEEDBACKS</title>
+<div class="row p-2" style="margin: 0px !important;">
+    <div class="col-md-12">
+        <div class="card mt-2">
+            {{!-- <div class="alert-success">{{success}}</div>
+            <div class="alert-danger">{{error}}</div> --}}
+            <div class="card-header">
+                <h4><b>ALL FEEDBACKS</b></h4>
+            </div>
+            <div class="card-body p-2">
+                <div id="example1_wrapper">
+                    <div class="row">
+                        <div class="col-sm-12 table-responsive">
+                            <table id="example2" aria-describedby="example1_info">
+                                <thead>
+                                    <tr>
+                                        <th class="sorting" tabindex="0" aria-controls="example1">S.No</th>
+                                        <th class="sorting" tabindex="0" aria-controls="example1">Rating</th>
+                                        <th class="sorting" tabindex="0" aria-controls="example1">Comment</th>
+                                        <th class="sorting" tabindex="0" aria-controls="example1">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+
+                                    {{#each allFeedBacks}}
+                                    <tr class="odd">
+                                        <td>{{inc @index}}</td>
+                                        <td>{{this.ratingStars}}</td>
+                                        <td>{{this.comment}}</td>
+                                        <td>
+                                            <div class="eye">
+                                                <a href="/superadmin/singleuser/{{this.userId}}"
+                                                    class="btn btn-sm btn-secondary">
+                                                    <i class="fas fa-eye"></i>
+                                                </a>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    {{/each}}
+
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+<script>
+    $(document).ready(function () {
+        if (!$.fn.DataTable.isDataTable('#example2')) {
+            $('#example2').addClass('table table-bordered table-striped').DataTable({
+                "paging": true,
+                "dom": 'Bfrtip',
+                "buttons": [
+                    'copy', 'csv', 'excel', 'print', 'colvis'
+                ]
+            });
+        }
+    });
+</script>
+{{>superAdminFooter}}
+
+</html>
